@@ -1,0 +1,292 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API for the AI University Study Assistant
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: dashboard
+  - name: courses
+  - name: materials
+  - name: assistant
+  - name: activity
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get the student's dashboard overview
+      responses:
+        "200":
+          description: Dashboard overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+  /courses:
+    get:
+      operationId: listCourses
+      tags: [courses]
+      summary: List the student's courses
+      responses:
+        "200":
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+    post:
+      operationId: createCourse
+      tags: [courses]
+      summary: Create a course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseInput"
+      responses:
+        "201":
+          description: Created course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+  /courses/{courseId}:
+    get:
+      operationId: getCourse
+      tags: [courses]
+      summary: Get a course with its materials
+      parameters:
+        - $ref: "#/components/parameters/CourseId"
+      responses:
+        "200":
+          description: Course details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseDetails"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      operationId: updateCourse
+      tags: [courses]
+      summary: Update a course
+      parameters:
+        - $ref: "#/components/parameters/CourseId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseUpdate"
+      responses:
+        "200":
+          description: Updated course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+    delete:
+      operationId: deleteCourse
+      tags: [courses]
+      summary: Delete a course
+      parameters:
+        - $ref: "#/components/parameters/CourseId"
+      responses:
+        "204":
+          description: Course deleted
+  /materials:
+    get:
+      operationId: listMaterials
+      tags: [materials]
+      summary: List materials
+      parameters:
+        - name: courseId
+          in: query
+          required: false
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Materials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Material"
+  /assistant/suggestions:
+    get:
+      operationId: listAssistantSuggestions
+      tags: [assistant]
+      summary: Get suggested questions for the assistant
+      responses:
+        "200":
+          description: Suggested questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+  /activity:
+    get:
+      operationId: listRecentActivity
+      tags: [activity]
+      summary: List recent study activity
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Activity"
+components:
+  parameters:
+    CourseId:
+      name: courseId
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+    Course:
+      type: object
+      required: [id, name, code, description, instructor, semester, academicYear, color, materialCount, progress]
+      properties:
+        id: { type: number }
+        name: { type: string }
+        code: { type: string }
+        description: { type: string }
+        instructor: { type: string }
+        semester: { type: string }
+        academicYear: { type: string }
+        color: { type: string }
+        materialCount: { type: number }
+        progress: { type: number, minimum: 0, maximum: 100 }
+    CourseDetails:
+      allOf:
+        - $ref: "#/components/schemas/Course"
+        - type: object
+          required: [materials]
+          properties:
+            materials:
+              type: array
+              items:
+                $ref: "#/components/schemas/Material"
+    CourseInput:
+      type: object
+      required: [name, code]
+      properties:
+        name: { type: string, minLength: 1 }
+        code: { type: string, minLength: 1 }
+        description: { type: string }
+        instructor: { type: string }
+        semester: { type: string }
+        academicYear: { type: string }
+        color: { type: string }
+    CourseUpdate:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        code: { type: string, minLength: 1 }
+        description: { type: string }
+        instructor: { type: string }
+        semester: { type: string }
+        academicYear: { type: string }
+        color: { type: string }
+    Material:
+      type: object
+      required: [id, courseId, filename, fileType, status, uploadedAt, sizeLabel]
+      properties:
+        id: { type: number }
+        courseId: { type: number }
+        filename: { type: string }
+        fileType: { type: string, enum: [PDF, DOCX, TXT] }
+        status: { type: string, enum: [UPLOADING, PROCESSING, READY, FAILED] }
+        uploadedAt: { type: string }
+        sizeLabel: { type: string }
+        pageCount:
+          type: [number, "null"]
+    Dashboard:
+      type: object
+      required: [studentName, stats, focusTopics, nextUp, studyStreak, weeklyMinutes]
+      properties:
+        studentName: { type: string }
+        stats:
+          type: object
+          required: [courses, materials, questions, averageScore]
+          properties:
+            courses: { type: number }
+            materials: { type: number }
+            questions: { type: number }
+            averageScore: { type: number }
+        focusTopics:
+          type: array
+          items:
+            type: object
+            required: [name, score, course]
+            properties:
+              name: { type: string }
+              score: { type: number }
+              course: { type: string }
+        nextUp:
+          type: array
+          items:
+            type: object
+            required: [title, type, duration]
+            properties:
+              title: { type: string }
+              type: { type: string }
+              duration: { type: string }
+        studyStreak: { type: number }
+        weeklyMinutes: { type: number }
+    Activity:
+      type: object
+      required: [id, title, detail, timeLabel, kind]
+      properties:
+        id: { type: number }
+        title: { type: string }
+        detail: { type: string }
+        timeLabel: { type: string }
+        kind: { type: string, enum: [quiz, material, assistant, study] }
