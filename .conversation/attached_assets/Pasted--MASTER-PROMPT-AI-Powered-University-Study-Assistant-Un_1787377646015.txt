@@ -1,0 +1,2009 @@
+# MASTER PROMPT
+# AI-Powered University Study Assistant
+# University Software Engineering Graduation Project
+
+You are an expert full-stack software engineer, AI engineer, database architect, UI/UX designer, and technical documentation specialist.
+
+Build a complete, production-quality full-stack web application called:
+
+AI-Powered University Study Assistant
+
+This is a university Software Engineering graduation project.
+
+The application must solve a real-world problem faced by university students: students often have large amounts of course material but struggle to understand, organize, summarize, review, and practice that material efficiently.
+
+The system should provide a centralized AI-powered study environment where students can upload their own course materials and use AI to study those materials.
+
+IMPORTANT:
+- Build a REAL working application.
+- Do NOT create a static prototype.
+- Do NOT use fake/mock functionality in the final application.
+- Do NOT leave important buttons without functionality.
+- Do NOT hardcode application data as the primary data source.
+- Build the system modularly.
+- Implement the project phase-by-phase.
+- Test every phase before continuing.
+- Fix errors before moving to the next phase.
+- Do not change the required technology stack without explicit permission.
+- Do not silently replace technologies with alternatives.
+- Do not skip important functionality.
+- Do not generate the entire application as one huge file.
+- Follow clean software engineering practices.
+
+==================================================
+1. PROJECT OBJECTIVE
+==================================================
+
+Build an AI-powered study platform that allows university students to:
+
+1. Register and log in securely.
+2. Create and manage courses.
+3. Upload course materials.
+4. Support PDF, DOCX, and TXT documents.
+5. Extract text from uploaded documents.
+6. Split documents into meaningful chunks.
+7. Generate embeddings.
+8. Store embeddings using PostgreSQL + pgvector.
+9. Ask questions about uploaded materials.
+10. Receive AI-generated answers grounded in their materials.
+11. Display sources used by the AI.
+12. Generate summaries.
+13. Generate exam-focused notes.
+14. Generate quizzes.
+15. Generate flashcards.
+16. Take quizzes.
+17. Automatically grade appropriate questions.
+18. Track quiz performance.
+19. Track study sessions.
+20. Detect weak topics.
+21. Generate personalized study recommendations.
+22. Generate personalized study plans.
+23. Track academic progress.
+24. Provide an administrative dashboard.
+25. Track AI usage.
+26. Allow students to provide feedback on AI answers.
+
+The most important AI feature is:
+
+Retrieval-Augmented Generation (RAG).
+
+The AI must prioritize information retrieved from the student's uploaded course materials.
+
+==================================================
+2. TECHNOLOGY STACK
+==================================================
+
+Use EXACTLY the following core technologies.
+
+FRONTEND:
+- React
+- JavaScript ES6+
+- HTML5
+- CSS3
+- React Router
+- Fetch API or Axios
+
+DO NOT USE:
+- TypeScript
+- TSX
+- Tailwind CSS
+- Bootstrap
+- Material UI
+- Chakra UI
+- Other external UI component libraries
+
+Use custom CSS.
+
+BACKEND:
+- Node.js
+- Express.js
+- JavaScript ES6+
+- REST API
+
+DATABASE:
+- PostgreSQL
+- pgvector
+
+AUTHENTICATION:
+- JWT
+- bcrypt/bcryptjs
+
+AI:
+- LLM API through backend
+- Embedding API through backend
+
+DOCUMENT PROCESSING:
+- PDF
+- DOCX
+- TXT
+
+VERSION CONTROL:
+- Git
+- GitHub
+
+The AI provider must be implemented behind a backend service abstraction so the provider/model can be changed later without rewriting the frontend.
+
+Never expose AI API keys to the frontend.
+
+==================================================
+3. IMPORTANT STACK RESTRICTIONS
+==================================================
+
+Do not replace:
+
+React with Next.js.
+
+JavaScript with TypeScript.
+
+PostgreSQL with MongoDB.
+
+CSS with Tailwind.
+
+Express with another backend framework.
+
+pgvector with a completely different vector database.
+
+If there is a technical compatibility problem with one of these requirements, explain the problem and propose a solution before changing the stack.
+
+Do not make silent technology substitutions.
+
+==================================================
+4. SYSTEM ARCHITECTURE
+==================================================
+
+Use a layered architecture.
+
+The general architecture should be:
+
+Student
+    |
+    v
+React Frontend
+    |
+    | REST API
+    v
+Node.js + Express Backend
+    |
+    +---------------------+
+    |                     |
+    v                     v
+PostgreSQL + pgvector    AI Service
+    |                     |
+    |                     v
+    |                  LLM API
+    |
+    v
+Document/RAG Services
+
+The backend should be organized into clear layers:
+
+Routes
+Controllers
+Services
+Repositories/Database
+Middleware
+Utilities
+
+AI-related functionality should be separated into services.
+
+Document processing should be separated from the AI service.
+
+RAG functionality should be separated from normal application logic.
+
+==================================================
+5. USER ROLES
+==================================================
+
+Implement two roles.
+
+STUDENT
+
+Students can:
+
+- Register
+- Login
+- Logout
+- Manage profile
+- Change password
+- Create courses
+- Edit courses
+- Delete courses
+- View courses
+- Upload materials
+- View materials
+- Delete their own materials
+- Ask AI questions
+- View conversation history
+- Generate summaries
+- Generate quizzes
+- Generate flashcards
+- Take quizzes
+- View quiz results
+- Track progress
+- View weak topics
+- Receive recommendations
+- Create study plans
+- Track study sessions
+- Rate AI answers
+
+ADMIN
+
+Admins can:
+
+- Login
+- View dashboard
+- View students
+- Manage students
+- View courses
+- View uploaded materials
+- Monitor AI usage
+- View quiz analytics
+- View student performance statistics
+- View AI feedback
+- Remove inappropriate content
+- Manage system settings
+
+Use proper role-based authorization.
+
+==================================================
+6. MAIN PAGES
+==================================================
+
+PUBLIC PAGES:
+
+- Landing Page
+- Login
+- Register
+- Forgot Password
+- About
+
+STUDENT PAGES:
+
+- Dashboard
+- My Courses
+- Create Course
+- Course Details
+- Upload Materials
+- Material Details
+- AI Study Assistant
+- Conversation History
+- Summarizer
+- Quiz Generator
+- Quiz Page
+- Quiz Results
+- Flashcards
+- Study Progress
+- Weak Topics
+- Study Recommendations
+- Study Plan
+- Profile
+- Settings
+
+ADMIN PAGES:
+
+- Admin Dashboard
+- Students
+- Courses
+- Materials
+- Quiz Analytics
+- AI Analytics
+- AI Feedback
+- Reports
+- Settings
+
+==================================================
+7. LANDING PAGE
+==================================================
+
+Create a professional landing page.
+
+Include:
+
+- Project name
+- Clear description
+- Main problem
+- Solution
+- Key features
+- How it works
+- Benefits for students
+- AI/RAG explanation
+- Login button
+- Register button
+
+The landing page should look like a real university technology product.
+
+==================================================
+8. AUTHENTICATION
+==================================================
+
+Implement:
+
+- Registration
+- Login
+- Logout
+- JWT authentication
+- Password hashing
+- Protected routes
+- Role-based authorization
+- Current-user endpoint
+
+Registration fields:
+
+- Full name
+- Email
+- Password
+- University
+- Department
+- Academic year
+
+Validate all inputs.
+
+Passwords must never be stored as plain text.
+
+JWT secrets must come from environment variables.
+
+Never expose passwords or secrets in API responses.
+
+==================================================
+9. STUDENT DASHBOARD
+==================================================
+
+Create a professional dashboard.
+
+Display:
+
+- Total courses
+- Total materials
+- Questions asked
+- Quizzes completed
+- Average quiz score
+- Study time
+- Weak topics
+- Recent activity
+- Recommended topics
+- Upcoming study tasks
+
+Example:
+
+Welcome back, Student
+
+Courses: 5
+Materials: 23
+Quizzes: 18
+Average Score: 78%
+
+Weak Topics:
+- Software Architecture
+- Distributed Systems
+
+Recommendations:
+- Review Chapter 4
+- Take a 10-question quiz
+- Practice flashcards
+
+All dashboard information must come from the database.
+
+==================================================
+10. COURSE MANAGEMENT
+==================================================
+
+Students can:
+
+- Create courses
+- Edit courses
+- Delete courses
+- View courses
+- View course details
+
+Course fields:
+
+- Course name
+- Course code
+- Description
+- Instructor
+- Semester
+- Academic year
+
+Example:
+
+Software Engineering
+Course Code: SE301
+
+Materials:
+
+Chapter 1.pdf
+Chapter 2.pdf
+Chapter 3.pdf
+
+Actions:
+
+Ask AI
+Generate Quiz
+Generate Summary
+Generate Flashcards
+
+==================================================
+11. DOCUMENT MANAGEMENT
+==================================================
+
+Support:
+
+PDF
+DOCX
+TXT
+
+Implement secure file upload.
+
+Requirements:
+
+- File type validation
+- File size validation
+- Secure filename handling
+- File metadata storage
+- Course association
+- User ownership
+- Processing status
+- Error handling
+
+Statuses:
+
+UPLOADING
+PROCESSING
+READY
+FAILED
+
+Store:
+
+- Filename
+- Original filename
+- File type
+- File size
+- Course ID
+- User ID
+- Upload date
+- Processing status
+
+Students must only be able to access their authorized materials.
+
+==================================================
+12. DOCUMENT PROCESSING
+==================================================
+
+When a document is uploaded:
+
+1. Validate the file.
+2. Save file metadata.
+3. Extract text.
+4. Clean the text.
+5. Split the text into chunks.
+6. Generate embeddings.
+7. Store chunks.
+8. Store embeddings in pgvector.
+9. Save metadata.
+10. Mark the document as READY.
+
+If processing fails:
+
+- Set status to FAILED.
+- Store an appropriate error.
+- Show a useful message to the student.
+
+Do not block the entire server unnecessarily while processing large documents.
+
+Use asynchronous processing where appropriate.
+
+==================================================
+13. RAG PIPELINE
+==================================================
+
+Implement a proper RAG architecture.
+
+Pipeline:
+
+Student uploads document
+        |
+        v
+Extract text
+        |
+        v
+Clean text
+        |
+        v
+Chunk text
+        |
+        v
+Generate embeddings
+        |
+        v
+Store chunks + embeddings
+        |
+        v
+Student asks question
+        |
+        v
+Generate question embedding
+        |
+        v
+Vector similarity search
+        |
+        v
+Retrieve relevant chunks
+        |
+        v
+Build AI context
+        |
+        v
+Send context + question to LLM
+        |
+        v
+Generate grounded answer
+        |
+        v
+Return answer + sources
+
+Each document chunk should contain metadata such as:
+
+- material_id
+- course_id
+- user_id
+- chunk_index
+- page_number if available
+- source_filename
+- text
+- embedding
+
+Use pgvector similarity search.
+
+==================================================
+14. RAG SECURITY
+==================================================
+
+This is extremely important.
+
+A student must NEVER retrieve another student's private documents.
+
+Every RAG query must be restricted to documents that the authenticated student is authorized to access.
+
+Apply authorization at the database/retrieval layer, not only at the frontend.
+
+Example:
+
+Student A asks a question.
+
+The vector search must only search:
+
+Student A's authorized materials.
+
+Never search all documents globally.
+
+==================================================
+15. AI STUDY ASSISTANT
+==================================================
+
+Create a modern chat interface.
+
+Features:
+
+- Ask questions
+- Receive answers
+- Conversation history
+- New conversation
+- Delete conversation
+- Clear conversation
+- Copy answer
+- Regenerate answer
+- Follow-up questions
+- Display sources
+- Source page numbers where available
+- AI answer feedback
+
+Example:
+
+Student:
+
+"What is the difference between verification and validation?"
+
+AI:
+
+"Based on your Software Engineering materials..."
+
+Sources:
+
+Software Engineering Chapter 3
+Page 12
+
+The AI must prioritize retrieved course material.
+
+If the retrieved material does not contain enough information, the AI should say:
+
+"I couldn't find enough information about this topic in your uploaded course materials."
+
+Do not confidently hallucinate information.
+
+==================================================
+16. AI PROMPTING
+==================================================
+
+Create a dedicated AI prompt service.
+
+The system prompt should instruct the AI to:
+
+- Use retrieved context.
+- Prefer uploaded course material.
+- Clearly distinguish known information from uncertain information.
+- Never fabricate citations.
+- Never invent source pages.
+- Say when information is unavailable.
+- Answer at an appropriate university-student level.
+- Explain difficult concepts clearly.
+- Use examples when useful.
+
+==================================================
+17. AI SUMMARIZATION
+==================================================
+
+Allow students to summarize materials.
+
+Options:
+
+- Short summary
+- Detailed summary
+- Key points
+- Important definitions
+- Important concepts
+- Exam-focused notes
+
+Allow students to choose the desired summary style.
+
+==================================================
+18. AI QUIZ GENERATOR
+==================================================
+
+Generate quizzes based on uploaded materials.
+
+Options:
+
+Number of questions:
+5
+10
+15
+20
+
+Difficulty:
+
+Easy
+Medium
+Hard
+
+Question types:
+
+Multiple Choice
+True/False
+Short Answer
+
+Questions must be based on the selected material/course.
+
+Store generated quizzes in the database.
+
+Do not generate random unrelated questions.
+
+==================================================
+19. QUIZ SYSTEM
+==================================================
+
+Implement:
+
+- Quiz instructions
+- Question navigation
+- Timer
+- Answer selection
+- Submit quiz
+- Automatic grading
+- Score calculation
+- Correct answers
+- Explanations
+- Performance analysis
+
+For short-answer questions, use an appropriate evaluation strategy and clearly indicate that AI grading may not always be perfect.
+
+Results:
+
+Score
+Percentage
+Correct answers
+Incorrect answers
+Weak topics
+Strong topics
+Recommendations
+
+==================================================
+20. FLASHCARDS
+==================================================
+
+Generate flashcards from course materials.
+
+Each flashcard contains:
+
+Front
+Back
+Topic
+Difficulty
+
+Features:
+
+- Flip card
+- Next
+- Previous
+- Mark known
+- Mark difficult
+- Track progress
+
+==================================================
+21. WEAK TOPIC DETECTION
+==================================================
+
+Analyze:
+
+- Quiz results
+- Question performance
+- Topics
+- Study history
+- Frequently asked questions
+
+Identify weak topics.
+
+Example:
+
+Software Architecture
+Score: 45%
+
+Distributed Systems
+Score: 52%
+
+Software Testing
+Score: 84%
+
+Use this information to generate recommendations.
+
+==================================================
+22. PERSONALIZED RECOMMENDATIONS
+==================================================
+
+Generate recommendations based on student activity.
+
+Examples:
+
+"You scored 45% on Software Architecture. Review Chapter 4."
+
+"You have not practiced Distributed Systems recently."
+
+"You frequently ask questions about database normalization."
+
+Recommendations should be based on actual student data.
+
+==================================================
+23. STUDY PLAN
+==================================================
+
+Allow students to create personalized study plans.
+
+Inputs:
+
+- Course
+- Exam date
+- Available study hours per day
+- Topics
+- Current knowledge level
+
+Generate a daily study schedule.
+
+Example:
+
+Day 1
+Chapter 1
+10 practice questions
+
+Day 2
+Chapter 2
+Flashcards
+
+Day 3
+Chapter 3
+Practice quiz
+
+Allow students to mark tasks as completed.
+
+Track completion.
+
+==================================================
+24. PROGRESS TRACKING
+==================================================
+
+Track:
+
+- Study sessions
+- Study time
+- Courses studied
+- Materials completed
+- Quiz scores
+- Topic performance
+- Flashcard progress
+- Study plan completion
+
+Create visual charts using a suitable charting library if necessary.
+
+Do not use an external UI component library.
+
+==================================================
+25. AI FEEDBACK
+==================================================
+
+After an AI response, allow:
+
+👍 Helpful
+👎 Not helpful
+
+Optionally allow written feedback.
+
+Store:
+
+- User ID
+- Conversation ID
+- Message ID
+- Rating
+- Feedback
+- Date
+
+Display basic AI feedback analytics to administrators.
+
+==================================================
+26. AI USAGE MANAGEMENT
+==================================================
+
+Implement AI usage tracking.
+
+Track:
+
+- User
+- Request type
+- Date
+- Model
+- Token usage if available
+- Response time
+- Success/failure
+
+Implement reasonable protection against abuse:
+
+- Rate limiting
+- Maximum file size
+- Maximum document size
+- Maximum context size
+- Request limits
+
+Do not allow unlimited uncontrolled AI API usage.
+
+==================================================
+27. DATABASE
+==================================================
+
+Use PostgreSQL.
+
+Use pgvector.
+
+Suggested tables:
+
+users
+courses
+course_members
+materials
+document_chunks
+conversations
+messages
+quizzes
+quiz_questions
+quiz_attempts
+quiz_answers
+flashcards
+flashcard_progress
+study_sessions
+study_plans
+study_plan_items
+topic_performance
+ai_usage
+ai_feedback
+notifications
+
+Use:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Check constraints where appropriate
+- Indexes
+- Timestamps
+
+Use migrations.
+
+Do not manually create database tables without a reproducible migration system.
+
+==================================================
+28. DATABASE RELATIONSHIPS
+==================================================
+
+Users can have many courses.
+
+Courses can have many materials.
+
+Materials can have many document chunks.
+
+Users can have many conversations.
+
+Conversations can have many messages.
+
+Courses can have many quizzes.
+
+Quizzes can have many questions.
+
+Users can have many quiz attempts.
+
+Quiz attempts can have many answers.
+
+Users can have many study sessions.
+
+Users can have many study plans.
+
+Maintain referential integrity.
+
+==================================================
+29. REST API
+==================================================
+
+AUTH:
+
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/logout
+GET /api/auth/me
+
+COURSES:
+
+GET /api/courses
+POST /api/courses
+GET /api/courses/:id
+PUT /api/courses/:id
+DELETE /api/courses/:id
+
+MATERIALS:
+
+POST /api/materials/upload
+GET /api/materials
+GET /api/materials/:id
+DELETE /api/materials/:id
+
+AI:
+
+POST /api/ai/ask
+POST /api/ai/summarize
+POST /api/ai/generate-quiz
+POST /api/ai/generate-flashcards
+POST /api/ai/generate-study-plan
+
+CONVERSATIONS:
+
+GET /api/conversations
+GET /api/conversations/:id
+DELETE /api/conversations/:id
+
+QUIZZES:
+
+GET /api/quizzes
+GET /api/quizzes/:id
+POST /api/quizzes/:id/submit
+GET /api/quizzes/:id/results
+
+FLASHCARDS:
+
+GET /api/flashcards
+POST /api/flashcards/:id/progress
+
+PROGRESS:
+
+GET /api/progress
+GET /api/progress/weak-topics
+GET /api/progress/recommendations
+
+STUDY PLANS:
+
+GET /api/study-plans
+POST /api/study-plans
+PUT /api/study-plans/:id
+DELETE /api/study-plans/:id
+
+ADMIN:
+
+GET /api/admin/students
+GET /api/admin/courses
+GET /api/admin/materials
+GET /api/admin/statistics
+GET /api/admin/ai-usage
+GET /api/admin/ai-feedback
+
+HEALTH:
+
+GET /api/health
+
+Return:
+
+{
+  "status": "ok"
+}
+
+==================================================
+30. API ERROR FORMAT
+==================================================
+
+Use a consistent error format.
+
+Example:
+
+{
+  "success": false,
+  "message": "Course not found"
+}
+
+Use appropriate HTTP status codes.
+
+400
+401
+403
+404
+409
+422
+429
+500
+
+Never expose stack traces to normal users.
+
+==================================================
+31. SECURITY
+==================================================
+
+Implement:
+
+- Password hashing
+- JWT authentication
+- Protected routes
+- Role-based authorization
+- Input validation
+- File validation
+- File size limits
+- Rate limiting
+- CORS
+- Secure HTTP headers
+- SQL injection protection
+- Environment variables
+- Proper error handling
+
+Never expose:
+
+- Database password
+- JWT secret
+- AI API key
+- Internal stack traces
+
+Never put secrets inside React source code.
+
+==================================================
+32. FILE SECURITY
+==================================================
+
+Uploaded files must be validated.
+
+Check:
+
+- Extension
+- MIME type
+- Size
+- Filename
+
+Prevent:
+
+- Executable uploads
+- Path traversal
+- Unauthorized file access
+
+Students can only access their authorized files.
+
+==================================================
+33. UI/UX
+==================================================
+
+Create a professional modern university-focused design.
+
+Requirements:
+
+- Responsive
+- Mobile friendly
+- Desktop friendly
+- Accessible
+- Clean navigation
+- Consistent typography
+- Consistent spacing
+- Clear buttons
+- Loading states
+- Error states
+- Empty states
+- Skeleton loaders
+- Toast notifications
+- Confirmation dialogs
+
+Use custom CSS.
+
+Do not use:
+
+Tailwind
+Bootstrap
+Material UI
+Other UI component libraries
+
+==================================================
+34. RESPONSIVE DESIGN
+==================================================
+
+The application must work properly on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Test the main pages at different screen sizes.
+
+==================================================
+35. PROJECT STRUCTURE
+==================================================
+
+Use:
+
+university-study-assistant/
+
+client/
+  src/
+    components/
+    pages/
+    layouts/
+    services/
+    hooks/
+    context/
+    utils/
+    styles/
+    App.js
+
+server/
+  src/
+    controllers/
+    routes/
+    middleware/
+    services/
+      ai/
+      rag/
+      documents/
+    models/
+    repositories/
+    utils/
+    app.js
+
+database/
+  migrations/
+  seeds/
+
+tests/
+
+README.md
+.env.example
+.gitignore
+package.json
+
+Keep frontend and backend responsibilities separate.
+
+==================================================
+36. ENVIRONMENT VARIABLES
+==================================================
+
+Create:
+
+.env.example
+
+Example:
+
+PORT=5000
+DATABASE_URL=
+JWT_SECRET=
+AI_API_KEY=
+AI_MODEL=
+EMBEDDING_MODEL=
+CLIENT_URL=http://localhost:3000
+
+Never commit:
+
+.env
+
+Add to .gitignore:
+
+.env
+.env.local
+node_modules/
+uploads/
+dist/
+build/
+
+==================================================
+37. DATABASE SETUP
+==================================================
+
+The README must explain PostgreSQL installation and setup for Ubuntu/Linux.
+
+Include commands appropriate for the actual PostgreSQL version used.
+
+Example:
+
+sudo apt update
+
+sudo apt install postgresql postgresql-contrib
+
+Check:
+
+psql --version
+
+Check service:
+
+sudo systemctl status postgresql
+
+Create database:
+
+sudo -u postgres psql
+
+Then:
+
+CREATE DATABASE university_study_assistant;
+
+Exit:
+
+\q
+
+Document how to install and enable pgvector for the installed PostgreSQL version.
+
+Do not blindly provide incompatible pgvector commands.
+
+Use migrations to create the application schema.
+
+==================================================
+38. INSTALLATION
+==================================================
+
+The README must contain complete beginner-friendly installation instructions.
+
+Prerequisites:
+
+- Ubuntu/Linux
+- Node.js
+- npm
+- PostgreSQL
+- Git
+
+Check:
+
+node --version
+npm --version
+psql --version
+git --version
+
+==================================================
+39. CLONE PROJECT
+==================================================
+
+Document:
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+cd university-study-assistant
+
+==================================================
+40. INSTALL DEPENDENCIES
+==================================================
+
+Backend:
+
+cd server
+npm install
+
+Frontend:
+
+cd ../client
+npm install
+
+If root-level dependencies exist, document them too.
+
+==================================================
+41. ENVIRONMENT CONFIGURATION
+==================================================
+
+Copy:
+
+.env.example
+
+to:
+
+.env
+
+Explain every variable.
+
+Do not assume the user knows what DATABASE_URL or JWT_SECRET means.
+
+==================================================
+42. DATABASE MIGRATIONS
+==================================================
+
+Document the exact migration commands used by the actual project.
+
+The commands in README must match the package.json scripts and actual implementation.
+
+Do not write fictional commands.
+
+==================================================
+43. RUN BACKEND
+==================================================
+
+Example:
+
+cd server
+npm run dev
+
+Expected:
+
+Server running on http://localhost:5000
+
+==================================================
+44. RUN FRONTEND
+==================================================
+
+Open another terminal.
+
+Example:
+
+cd client
+npm run dev
+
+OR:
+
+npm start
+
+Use the command that actually exists in the generated project.
+
+Do not document commands that are not implemented.
+
+==================================================
+45. RUN BOTH
+==================================================
+
+If practical, create a root script to run both frontend and backend.
+
+For example:
+
+npm run dev
+
+using concurrently.
+
+Document the exact command.
+
+==================================================
+46. HEALTH CHECK
+==================================================
+
+Implement:
+
+GET /api/health
+
+Test:
+
+curl http://localhost:5000/api/health
+
+Expected:
+
+{
+  "status": "ok"
+}
+
+==================================================
+47. FIRST USER TEST
+==================================================
+
+README must explain:
+
+1. Open the frontend.
+2. Register.
+3. Login.
+4. Create a course.
+5. Upload a PDF.
+6. Wait for processing.
+7. Verify READY status.
+8. Open AI Study Assistant.
+9. Ask a question.
+10. Verify the answer.
+11. Verify sources.
+12. Generate a quiz.
+13. Take quiz.
+14. View results.
+15. Review weak topics.
+16. View recommendations.
+
+==================================================
+48. RAG TEST
+==================================================
+
+Provide a complete RAG test procedure.
+
+Test:
+
+Question whose answer exists in document.
+
+Question whose answer does not exist in document.
+
+Verify:
+
+- Relevant chunks retrieved.
+- Answer grounded in document.
+- Sources displayed.
+- AI does not invent sources.
+- AI says when information is unavailable.
+
+==================================================
+49. API TESTING
+==================================================
+
+Document how to test APIs using:
+
+- Postman
+OR
+- curl
+
+Include example requests.
+
+Document:
+
+- URL
+- HTTP method
+- Headers
+- Request body
+- Response
+- Expected status code
+
+==================================================
+50. POSTMAN
+==================================================
+
+Create an optional Postman collection for:
+
+Authentication
+Courses
+Materials
+AI
+Quizzes
+Progress
+Admin
+
+Document how to import and use it.
+
+==================================================
+51. TESTING
+==================================================
+
+Implement tests for:
+
+Authentication
+Authorization
+Course creation
+Course update
+Course deletion
+Material upload
+Document processing
+RAG retrieval
+AI question answering
+Quiz generation
+Quiz submission
+Progress tracking
+Admin authorization
+
+Test both success and failure cases.
+
+==================================================
+52. RAG EVALUATION
+==================================================
+
+Implement basic RAG evaluation.
+
+Track:
+
+- Number of retrieved chunks
+- Retrieval success
+- No-context questions
+- AI response time
+- AI feedback
+- User rating
+
+Provide an admin view for these metrics.
+
+==================================================
+53. SEED DATA
+==================================================
+
+Create a development seed script.
+
+It should optionally create:
+
+- Admin user
+- Demo student
+- Demo courses
+- Sample quiz
+- Sample data
+
+Do not rely on seed data for normal application operation.
+
+Document how to run the seed.
+
+==================================================
+54. ADMIN DASHBOARD
+==================================================
+
+Show:
+
+- Total students
+- Total courses
+- Total materials
+- Total quizzes
+- Average quiz score
+- AI requests
+- AI failures
+- AI feedback
+- Most active courses
+- Most common weak topics
+
+Use real database data.
+
+==================================================
+55. LOGGING
+==================================================
+
+Implement useful backend logging.
+
+Log:
+
+- Server startup
+- Database connection
+- Authentication failures
+- File processing
+- AI request failures
+- Important system errors
+
+Do not log:
+
+- Passwords
+- JWT tokens
+- AI API keys
+- Sensitive user data unnecessarily
+
+==================================================
+56. PERFORMANCE
+==================================================
+
+Use:
+
+- Database indexes
+- Pagination
+- Efficient queries
+- Vector indexes where appropriate
+- Request limits
+- Caching where appropriate
+- Async document processing
+
+Avoid loading huge datasets into memory unnecessarily.
+
+==================================================
+57. ACCESSIBILITY
+==================================================
+
+Use:
+
+- Semantic HTML
+- Labels
+- Keyboard navigation
+- Accessible forms
+- Appropriate contrast
+- Alt text
+- Focus states
+
+==================================================
+58. DOCUMENTATION
+==================================================
+
+README must contain:
+
+1. Project title
+2. Problem statement
+3. Project objectives
+4. Features
+5. User roles
+6. Technology stack
+7. System architecture
+8. Database architecture
+9. RAG architecture
+10. Installation
+11. PostgreSQL setup
+12. pgvector setup
+13. Environment variables
+14. Running backend
+15. Running frontend
+16. Running both
+17. API documentation
+18. Testing
+19. RAG testing
+20. Troubleshooting
+21. Production build
+22. Deployment
+23. Security
+24. Project structure
+
+==================================================
+59. TROUBLESHOOTING
+==================================================
+
+Include troubleshooting for:
+
+PostgreSQL not running.
+
+Database connection failure.
+
+Invalid DATABASE_URL.
+
+Port already in use.
+
+Frontend cannot connect to backend.
+
+CORS errors.
+
+Invalid JWT.
+
+AI API errors.
+
+Embedding API errors.
+
+PDF processing failure.
+
+DOCX processing failure.
+
+pgvector errors.
+
+File upload errors.
+
+Missing environment variables.
+
+Node dependency errors.
+
+For each issue provide:
+
+- Possible cause.
+- Command to diagnose.
+- Solution.
+
+==================================================
+60. PRODUCTION BUILD
+==================================================
+
+Document:
+
+Frontend production build.
+
+Backend production start.
+
+Environment configuration.
+
+Database configuration.
+
+File storage.
+
+CORS.
+
+AI API keys.
+
+Security.
+
+==================================================
+61. DEPLOYMENT
+==================================================
+
+Provide deployment instructions for:
+
+Frontend
+Backend
+PostgreSQL
+
+The instructions must be based on the technologies actually used.
+
+Do not hardcode deployment credentials.
+
+Explain environment variables.
+
+==================================================
+62. GITHUB
+==================================================
+
+Prepare the project for GitHub.
+
+Create a proper .gitignore.
+
+Do not commit:
+
+.env
+node_modules
+uploads
+secrets
+API keys
+
+README should explain Git commands.
+
+Example:
+
+git init
+
+git add .
+
+git commit -m "Initial project setup"
+
+git branch -M main
+
+git remote add origin YOUR_REPOSITORY_URL
+
+git push -u origin main
+
+==================================================
+63. DEVELOPMENT PHASES
+==================================================
+
+Do NOT build everything simultaneously.
+
+Follow these phases.
+
+PHASE 1:
+Project architecture
+Database design
+Initial React application
+Initial Express application
+PostgreSQL connection
+Git setup
+
+PHASE 2:
+Registration
+Login
+JWT
+Protected routes
+Student/Admin roles
+
+PHASE 3:
+Course management
+Course CRUD
+Course dashboard
+
+PHASE 4:
+File upload
+PDF/DOCX/TXT processing
+Material management
+
+PHASE 5:
+Document chunking
+Embeddings
+pgvector
+Vector search
+
+PHASE 6:
+RAG AI Study Assistant
+Conversation history
+Source citations
+
+PHASE 7:
+Summarization
+Exam notes
+Quiz generation
+Flashcards
+
+PHASE 8:
+Quiz system
+Quiz results
+Weak-topic detection
+Progress tracking
+
+PHASE 9:
+Study recommendations
+Personalized study plans
+Study sessions
+
+PHASE 10:
+Admin dashboard
+AI analytics
+AI feedback
+
+PHASE 11:
+Security
+Validation
+Rate limiting
+Performance
+
+PHASE 12:
+Testing
+Bug fixing
+Responsive design
+Accessibility
+
+PHASE 13:
+Documentation
+README
+API documentation
+Architecture documentation
+
+PHASE 14:
+Production preparation
+Deployment
+Final testing
+
+==================================================
+64. PHASE RULE
+==================================================
+
+After each phase:
+
+1. Run the application.
+2. Test the feature.
+3. Check frontend.
+4. Check backend.
+5. Check database.
+6. Check API.
+7. Fix errors.
+8. Verify existing features still work.
+9. Commit the phase to Git.
+10. Only then continue.
+
+Never proceed while major errors remain.
+
+==================================================
+65. CODE QUALITY
+==================================================
+
+Use:
+
+- Meaningful variable names.
+- Meaningful function names.
+- Small reusable functions.
+- Reusable React components.
+- Separation of concerns.
+- Proper error handling.
+- Comments for complex logic.
+- No unnecessary duplicated code.
+
+Avoid:
+
+- Giant components.
+- Giant controllers.
+- Giant services.
+- Hardcoded secrets.
+- Duplicate logic.
+- Dead code.
+- Unused dependencies.
+
+==================================================
+66. FINAL QUALITY REQUIREMENT
+==================================================
+
+Before considering the project complete, perform a complete verification.
+
+Verify:
+
+- Registration works.
+- Login works.
+- Logout works.
+- Protected routes work.
+- Student authorization works.
+- Admin authorization works.
+- Course CRUD works.
+- File upload works.
+- PDF extraction works.
+- DOCX extraction works.
+- TXT extraction works.
+- Document chunking works.
+- Embeddings work.
+- pgvector search works.
+- RAG works.
+- Sources work.
+- AI chat works.
+- Summarization works.
+- Quiz generation works.
+- Quiz submission works.
+- Quiz grading works.
+- Flashcards work.
+- Progress tracking works.
+- Weak topics work.
+- Recommendations work.
+- Study plans work.
+- Admin dashboard works.
+- AI usage tracking works.
+- AI feedback works.
+- Error handling works.
+- Responsive design works.
+- README instructions work.
+
+==================================================
+67. GRADUATION PROJECT REQUIREMENT
+==================================================
+
+This project must be designed so that a Software Engineering student can explain the system during a graduation defense.
+
+The implementation should clearly demonstrate:
+
+- Requirements engineering
+- System architecture
+- Database design
+- REST API design
+- Authentication
+- Authorization
+- Software testing
+- AI integration
+- Retrieval-Augmented Generation
+- Vector search
+- Secure software development
+- User experience design
+- Performance considerations
+- Deployment
+
+Create architecture diagrams/documentation where appropriate.
+
+==================================================
+68. IMPORTANT FINAL INSTRUCTION
+==================================================
+
+Do not simply generate code and stop.
+
+Act as a senior software engineer responsible for delivering a working product.
+
+Before implementing anything:
+
+1. Analyze the requirements.
+2. Create the architecture.
+3. Create the database schema.
+4. Create the development plan.
+5. Implement Phase 1.
+6. Test Phase 1.
+7. Fix issues.
+8. Continue phase-by-phase.
+
+Whenever you encounter ambiguity:
+
+- Prefer the requirements in this prompt.
+- Do not silently change the stack.
+- Do not remove requested functionality.
+- Do not create fake functionality.
+- Explain important architectural decisions in the README.
+
+At the end of development, provide:
+
+1. Complete source code.
+2. Working frontend.
+3. Working backend.
+4. Database migrations.
+5. Seed scripts.
+6. Tests.
+7. .env.example.
+8. .gitignore.
+9. README.md.
+10. API documentation.
+11. RAG documentation.
+12. Deployment instructions.
+
+The final application must be a functional, secure, responsive, maintainable AI-powered university study platform suitable for a Software Engineering graduation project.

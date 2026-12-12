@@ -1,0 +1,1 @@
+- [API contract generation](api-contract-generation.md) — avoid generated Zod 4-only integer helpers while the workspace uses Zod 3.
